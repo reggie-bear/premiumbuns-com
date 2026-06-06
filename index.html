@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<!-- Direction: dark luxury editorial — Poilâne meets Balenciaga. Darkness earned, gold restrained, motion that whispers. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Buns — Artisan Bakery</title>
+  <meta name="description" content="Handcrafted artisan buns. Small batch, naturally leavened, stone-milled flour. Where craft meets obsession." />
+  <meta name="theme-color" content="#0c0a09" />
+  <meta property="og:title" content="Premium Buns — Artisan Bakery" />
+  <meta property="og:description" content="Handcrafted artisan buns. Small batch, naturally leavened, stone-milled flour." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1200&q=80&auto=format" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Custom Properties ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     oklch(12% 0.01 60);
+      --ink-2:   oklch(26% 0.015 55);
+      --cream:   oklch(97% 0.008 80);
+      --cream-2: oklch(93% 0.012 75);
+      --gold:    oklch(62% 0.12 80);
+      --gold-2:  oklch(52% 0.10 78);
+      --warm:    oklch(40% 0.02 60);
+
+      --font-display: 'Bodoni Moda', Georgia, serif;
+      --font-body:    'Jost', system-ui, sans-serif;
+
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: none; border: none; background: none; font: inherit; }
+
+    /* ─── Custom Cursor ─── */
+    #cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s var(--ease-out-quart),
+                  height 0.2s var(--ease-out-quart),
+                  background 0.2s;
+    }
+    #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 1px solid color-mix(in oklch, var(--gold) 50%, transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s var(--ease-out-expo),
+                  height 0.4s var(--ease-out-expo),
+                  border-color 0.3s,
+                  transform 0.12s linear;
+    }
+    body:has(a:hover) #cursor-ring,
+    body:has(button:hover) #cursor-ring {
+      width: 56px; height: 56px;
+      border-color: var(--gold);
+    }
+    body:has(a:hover) #cursor-dot,
+    body:has(button:hover) #cursor-dot {
+      width: 10px; height: 10px;
+    }
+
+    /* ─── Preloader ─── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    #preloader .pre-logo {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--cream);
+      overflow: hidden;
+    }
+    #preloader .pre-logo span {
+      display: inline-block;
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    #preloader .pre-line {
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 1.2s var(--ease-out-expo);
+    }
+    #preloader.animate .pre-line { width: 200px; }
+    #preloader.done {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s var(--ease-out-quart);
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 800;
+      padding: clamp(1.2rem, 2.5vw, 1.8rem) clamp(1.5rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s, border-bottom 0.4s;
+    }
+    nav.scrolled {
+      background: color-mix(in oklch, var(--ink) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid color-mix(in oklch, var(--gold) 15%, transparent);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+      font-weight: 400;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--cream) 60%, transparent);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid color-mix(in oklch, var(--gold) 40%, transparent);
+      padding: 0.6rem 1.4rem;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+      cursor: none;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+    .nav-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      cursor: none;
+    }
+    .nav-menu-btn span {
+      width: 22px; height: 1px;
+      background: var(--cream);
+      display: block;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ─── Hero ─── */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem);
+    }
+    .hero-img-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%; height: 120%;
+      object-fit: cover;
+      object-position: center 30%;
+      transform: scale(1.08);
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        oklch(10% 0.01 60 / 0.95) 0%,
+        oklch(10% 0.01 60 / 0.55) 45%,
+        oklch(10% 0.01 60 / 0.25) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 9vw, 8rem);
+      line-height: 0.92;
+      font-weight: 400;
+      color: var(--cream);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-headline .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-headline .line-inner {
+      display: block;
+      transform: translateY(110%);
+    }
+    .hero-sub {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      color: color-mix(in oklch, var(--cream) 65%, transparent);
+      max-width: 420px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.2rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-family: var(--font-body);
+      transition: background 0.25s, transform 0.25s;
+      cursor: none;
+    }
+    .btn-primary:hover { background: var(--gold-2); transform: translateY(-2px); }
+    .btn-primary svg { width: 14px; transition: transform 0.25s; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+    .btn-ghost {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--cream) 70%, transparent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.25s;
+      cursor: none;
+    }
+    .btn-ghost:hover { color: var(--cream); }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      right: clamp(1.5rem, 5vw, 4rem);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+    }
+    .hero-scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--cream) 45%, transparent);
+      writing-mode: vertical-lr;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(0.6); }
+    }
+
+    /* ─── Marquee ─── */
+    .marquee-section {
+      overflow: hidden;
+      padding: 1.4rem 0;
+      border-top: 1px solid color-mix(in oklch, var(--gold) 18%, transparent);
+      border-bottom: 1px solid color-mix(in oklch, var(--gold) 18%, transparent);
+      background: color-mix(in oklch, var(--ink-2) 30%, var(--ink));
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 0 2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--cream) 55%, transparent);
+    }
+    .marquee-dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── Section Shared ─── */
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-label::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .reveal-wrap { overflow: hidden; }
+    .reveal-inner {
+      display: block;
+      transform: translateY(100%);
+    }
+
+    /* ─── Manifesto ─── */
+    #manifesto {
+      padding: clamp(5rem, 10vw, 10rem) clamp(1.5rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .manifesto-left { grid-column: 1; }
+    .manifesto-right { grid-column: 2; padding-top: clamp(3rem, 5vw, 5rem); }
+    .manifesto-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 4rem);
+      line-height: 1.1;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+    .manifesto-headline em { font-style: italic; color: var(--gold); }
+    .manifesto-body {
+      font-size: clamp(0.9rem, 1.3vw, 1rem);
+      color: color-mix(in oklch, var(--cream) 65%, transparent);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+    .manifesto-pull {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--cream-2);
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2.5rem 0;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid color-mix(in oklch, var(--gold) 18%, transparent);
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: color-mix(in oklch, var(--cream) 45%, transparent);
+    }
+
+    /* ─── Signature Collection ─── */
+    #collection {
+      padding: clamp(4rem, 8vw, 8rem) clamp(1.5rem, 5vw, 4rem);
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .collection-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: clamp(2.5rem, 5vw, 5rem);
+      gap: 2rem;
+    }
+    .collection-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      font-weight: 400;
+    }
+    .collection-title em { font-style: italic; color: var(--gold); }
+    .collection-link {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: gap 0.25s;
+    }
+    .collection-link:hover { gap: 1rem; }
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+    }
+    .product-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: none;
+    }
+    .product-card:first-child {
+      grid-column: span 2;
+      grid-row: span 1;
+      aspect-ratio: unset;
+    }
+    .product-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .product-card:hover .product-img { transform: scale(1.06); }
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, oklch(8% 0.01 60 / 0.88) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.8rem 1.5rem;
+      transform: translateY(12px);
+      opacity: 0;
+      transition: transform 0.4s var(--ease-out-quart), opacity 0.4s;
+    }
+    .product-card:hover .product-info { transform: translateY(0); opacity: 1; }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+    .product-desc {
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      color: color-mix(in oklch, var(--cream) 60%, transparent);
+      margin-bottom: 1rem;
+    }
+    .product-cta {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    /* Always-visible name on non-hover state */
+    .product-tag {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 1.5rem;
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      color: var(--cream);
+      font-weight: 400;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .product-card:hover .product-tag { opacity: 0; }
+
+    /* ─── Dark Divider ─── */
+    .dark-section {
+      background: oklch(8% 0.012 55);
+    }
+
+    /* ─── Craft Section ─── */
+    #craft {
+      padding: clamp(5rem, 10vw, 10rem) 0;
+    }
+    .craft-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    .craft-row:nth-child(even) .craft-img-side { order: 2; }
+    .craft-row:nth-child(even) .craft-text-side { order: 1; }
+    .craft-img-side {
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .craft-img {
+      width: 100%; height: 110%;
+      object-fit: cover;
+      transform: scale(1.05);
+      transition: transform 0.8s var(--ease-out-expo);
+      will-change: transform;
+    }
+    .craft-text-side {
+      padding: clamp(3rem, 6vw, 7rem);
+    }
+    .craft-number {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-style: italic;
+      color: color-mix(in oklch, var(--gold) 20%, transparent);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .craft-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .craft-body {
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+      color: color-mix(in oklch, var(--cream) 60%, transparent);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+    .craft-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .craft-detail::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--gold);
+    }
+
+    /* ─── Ingredients ─── */
+    #ingredients {
+      padding: clamp(5rem, 10vw, 10rem) clamp(1.5rem, 5vw, 4rem);
+      background: oklch(9.5% 0.01 58);
+    }
+    .ingredients-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .ingredients-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: clamp(3rem, 6vw, 6rem);
+      align-items: end;
+    }
+    .ingredients-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .ingredients-title em { font-style: italic; color: var(--gold); }
+    .ingredients-intro {
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+      color: color-mix(in oklch, var(--cream) 60%, transparent);
+      line-height: 1.85;
+    }
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: color-mix(in oklch, var(--gold) 12%, transparent);
+    }
+    .ingredient-card {
+      background: oklch(9.5% 0.01 58);
+      padding: clamp(2rem, 3.5vw, 3rem);
+      transition: background 0.35s;
+      cursor: none;
+    }
+    .ingredient-card:hover {
+      background: oklch(12% 0.015 58);
+    }
+    .ingredient-origin {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .ingredient-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2vw, 1.6rem);
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+    .ingredient-desc {
+      font-size: 0.82rem;
+      color: color-mix(in oklch, var(--cream) 50%, transparent);
+      line-height: 1.8;
+    }
+    .ingredient-bar {
+      margin-top: 1.5rem;
+      height: 1px;
+      background: color-mix(in oklch, var(--gold) 25%, transparent);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.5s var(--ease-out-expo);
+    }
+    .ingredient-card:hover .ingredient-bar { transform: scaleX(1); }
+
+    /* ─── Full-bleed CTA ─── */
+    #experience {
+      position: relative;
+      height: clamp(420px, 60vh, 700px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #experience .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 110%;
+      object-fit: cover;
+      object-position: center 60%;
+      will-change: transform;
+    }
+    #experience .exp-overlay {
+      position: absolute;
+      inset: 0;
+      background: oklch(8% 0.01 60 / 0.72);
+    }
+    .exp-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      padding: 2rem;
+    }
+    .exp-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .exp-headline em { font-style: italic; color: var(--gold); }
+    .exp-sub {
+      font-size: clamp(0.85rem, 1.3vw, 1rem);
+      color: color-mix(in oklch, var(--cream) 65%, transparent);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── Visit / Info ─── */
+    #visit {
+      padding: clamp(5rem, 9vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: clamp(2rem, 4vw, 5rem);
+    }
+    .visit-group-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .visit-group-label::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--gold);
+    }
+    .visit-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .visit-body {
+      font-size: 0.88rem;
+      color: color-mix(in oklch, var(--cream) 55%, transparent);
+      line-height: 1.85;
+    }
+    .visit-body strong {
+      color: color-mix(in oklch, var(--cream) 80%, transparent);
+      font-weight: 400;
+    }
+
+    /* ─── Newsletter ─── */
+    #newsletter {
+      padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+      background: oklch(9% 0.012 58);
+      border-top: 1px solid color-mix(in oklch, var(--gold) 15%, transparent);
+    }
+    .newsletter-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+    }
+    .newsletter-text {}
+    .newsletter-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+    .newsletter-sub {
+      font-size: 0.82rem;
+      color: color-mix(in oklch, var(--cream) 50%, transparent);
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      min-width: 360px;
+    }
+    .newsletter-input {
+      flex: 1;
+      background: color-mix(in oklch, var(--cream) 5%, transparent);
+      border: 1px solid color-mix(in oklch, var(--gold) 25%, transparent);
+      border-right: none;
+      padding: 1rem 1.4rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--cream);
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .newsletter-input::placeholder { color: color-mix(in oklch, var(--cream) 30%, transparent); }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-btn {
+      padding: 1rem 1.8rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      font-family: var(--font-body);
+      transition: background 0.25s;
+      cursor: none;
+    }
+    .newsletter-btn:hover { background: var(--gold-2); }
+
+    /* ─── Footer ─── */
+    footer {
+      padding: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 5vw, 4rem);
+      border-top: 1px solid color-mix(in oklch, var(--gold) 12%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: color-mix(in oklch, var(--cream) 35%, transparent);
+    }
+    .footer-socials {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-socials a {
+      color: color-mix(in oklch, var(--cream) 40%, transparent);
+      transition: color 0.25s;
+      display: flex;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+    .footer-socials svg { width: 17px; height: 17px; }
+
+    /* ─── Mobile ─── */
+    @media (max-width: 900px) {
+      #manifesto { grid-template-columns: 1fr; gap: 2.5rem; }
+      .manifesto-right { padding-top: 0; }
+      .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+      }
+      .product-card:first-child { grid-column: span 2; }
+      .craft-row { grid-template-columns: 1fr; }
+      .craft-row:nth-child(even) .craft-img-side { order: 0; }
+      .craft-row:nth-child(even) .craft-text-side { order: 0; }
+      .ingredients-header { grid-template-columns: 1fr; gap: 1.5rem; }
+      .ingredients-grid { grid-template-columns: 1fr; }
+      #visit { grid-template-columns: 1fr; gap: 2.5rem; }
+      .newsletter-inner { flex-direction: column; align-items: flex-start; }
+      .newsletter-form { min-width: unset; width: 100%; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-socials { justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-menu-btn { display: flex; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .collection-grid { grid-template-columns: 1fr; gap: 1px; }
+      .product-card:first-child { grid-column: span 1; }
+      .hero-actions { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+      .collection-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── Reduced motion ─── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-img { transform: none !important; }
+    }
+
+    /* ─── Utility ─── */
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    [data-reveal] { opacity: 0; transform: translateY(40px); }
+    [data-reveal].revealed { opacity: 1; transform: translateY(0); transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo); }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <p class="pre-logo" aria-hidden="true">
+      <span>P</span><span>R</span><span>E</span><span>M</span><span>I</span><span>U</span><span>M</span>
+      <span style="margin:0 0.3em">&nbsp;</span>
+      <span>B</span><span>U</span><span>N</span><span>S</span>
+    </p>
+    <div class="pre-line"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="Premium Buns — Home">
+      Premium <span>Buns</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#craft">Our Craft</a></li>
+      <li><a href="#ingredients">Ingredients</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <a href="#collection" class="nav-cta">Order Now</a>
+    <button class="nav-menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="hero-img-wrap">
+      <img
+        class="hero-img"
+        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1920&q=85&auto=format&fit=crop"
+        alt="Artisan sourdough bread loaves with a golden, crackling crust — baked in a wood-fired oven"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" aria-hidden="true">Est. 2024 · Artisan Bakery</p>
+      <h1 class="hero-headline" id="hero-title">
+        <span class="line"><span class="line-inner">Baked with</span></span>
+        <span class="line"><span class="line-inner"><em>obsession.</em></span></span>
+      </h1>
+      <p class="hero-sub">
+        Every bun begins three days before it reaches your hands.
+        Stone-milled heritage grains, wild-culture levain, and patience
+        most bakeries can't afford.
+      </p>
+      <div class="hero-actions">
+        <a href="#collection" class="btn-primary">
+          Shop the Collection
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M1 7h12M8 2l5 5-5 5"/>
+          </svg>
+        </a>
+        <a href="#craft" class="btn-ghost">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="width:12px">
+            <circle cx="7" cy="7" r="6"/><path d="M7 4v3l2 2"/>
+          </svg>
+          See our process
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Duplicated for seamless loop -->
+      <span class="marquee-item">Naturally Leavened <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Stone-Milled Flour <span class="marquee-dot"></span></span>
+      <span class="marquee-item">72-Hour Fermentation <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Small Batch <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Heritage Grains <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Wood-Fired <span class="marquee-dot"></span></span>
+      <span class="marquee-item">No Preservatives <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Handcrafted Daily <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Naturally Leavened <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Stone-Milled Flour <span class="marquee-dot"></span></span>
+      <span class="marquee-item">72-Hour Fermentation <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Small Batch <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Heritage Grains <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Wood-Fired <span class="marquee-dot"></span></span>
+      <span class="marquee-item">No Preservatives <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Handcrafted Daily <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <!-- Manifesto -->
+  <section id="manifesto" aria-labelledby="manifesto-title">
+    <div class="manifesto-left">
+      <p class="section-label" aria-hidden="true">Our Philosophy</p>
+      <h2 class="manifesto-headline" id="manifesto-title">
+        <span class="reveal-wrap"><span class="reveal-inner">Bread is the most</span></span>
+        <span class="reveal-wrap"><span class="reveal-inner">honest thing a</span></span>
+        <span class="reveal-wrap"><span class="reveal-inner">kitchen can produce.</span></span>
+      </h2>
+      <p class="manifesto-pull" data-reveal>
+        "You cannot hide shortcuts in a good loaf. It either rose, or it didn't. It either caramelized, or it didn't. The bread knows."
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-item">
+          <p class="stat-num" data-counter="72">0</p>
+          <p class="stat-label">Hours fermentation</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-num" data-counter="100">0</p>
+          <p class="stat-label">% stone-milled</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-num" data-counter="6">0</p>
+          <p class="stat-label">Signature varieties</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="manifesto-right">
+      <p class="manifesto-body" data-reveal>
+        Most bread is made in a day. Ours isn't. We build flavor the
+        way nature intended — slowly, through time and fermentation.
+        The wild yeast that leavens every bun has been alive in this
+        kitchen longer than most of our staff.
+      </p>
+      <p class="manifesto-body" data-reveal>
+        We source single-origin heritage wheat from family farms who
+        still use stone mills — because roller-milled flour strips the
+        bran and germ that give bread its depth. The flavor difference
+        is immediate and irreversible.
+      </p>
+      <p class="manifesto-body" data-reveal>
+        We bake once a day. We sell out. We prefer it that way.
+      </p>
+      <a href="#collection" class="btn-primary" style="display:inline-flex;margin-top:2rem" data-reveal>
+        See Today's Bake
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:14px">
+          <path d="M1 7h12M8 2l5 5-5 5"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Signature Collection -->
+  <section id="collection" aria-labelledby="collection-title" style="padding-top:0">
+    <div style="max-width:1400px;margin:0 auto;padding:0 clamp(1.5rem, 5vw, 4rem)">
+      <p class="section-label" aria-hidden="true">Today's Bake</p>
+    </div>
+    <div style="max-width:1400px;margin:0 auto;padding:0 clamp(1.5rem, 5vw, 4rem)">
+      <div class="collection-header">
+        <h2 class="collection-title" id="collection-title">
+          The Signature <em>Collection</em>
+        </h2>
+        <a href="#" class="collection-link">
+          Full menu
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:13px">
+            <path d="M1 7h12M8 2l5 5-5 5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div style="padding:0 1.5px">
+      <div class="collection-grid">
+        <article class="product-card">
+          <img
+            class="product-img"
+            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1400&q=80&auto=format&fit=crop"
+            alt="Golden croissants with flaky, laminated layers resting on a dark slate surface"
+            loading="lazy"
+          />
+          <div class="product-overlay" aria-hidden="true"></div>
+          <div class="product-info">
+            <h3 class="product-name">Signature Croissant</h3>
+            <p class="product-desc">72-layer lamination · AOP butter from Normandy</p>
+            <span class="product-cta">
+              From $5
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:11px">
+                <path d="M1 7h12M8 2l5 5-5 5"/>
+              </svg>
+            </span>
+          </div>
+          <p class="product-tag" aria-hidden="true">Signature Croissant</p>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-img"
+            src="https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?w=900&q=80&auto=format&fit=crop"
+            alt="Dark sourdough boule with deep score pattern and caramelized crust"
+            loading="lazy"
+          />
+          <div class="product-overlay" aria-hidden="true"></div>
+          <div class="product-info">
+            <h3 class="product-name">Dark Sourdough</h3>
+            <p class="product-desc">Heritage Red Fife wheat · 72-hr cold retard</p>
+            <span class="product-cta">
+              From $14
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:11px">
+                <path d="M1 7h12M8 2l5 5-5 5"/>
+              </svg>
+            </span>
+          </div>
+          <p class="product-tag" aria-hidden="true">Dark Sourdough</p>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-img"
+            src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=900&q=80&auto=format&fit=crop"
+            alt="Glossy brioche buns fresh from the oven with a dark golden caramelized top"
+            loading="lazy"
+          />
+          <div class="product-overlay" aria-hidden="true"></div>
+          <div class="product-info">
+            <h3 class="product-name">Brioche Bun</h3>
+            <p class="product-desc">Six eggs per loaf · cultured butter enriched</p>
+            <span class="product-cta">
+              From $4
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:11px">
+                <path d="M1 7h12M8 2l5 5-5 5"/>
+              </svg>
+            </span>
+          </div>
+          <p class="product-tag" aria-hidden="true">Brioche Bun</p>
+        </article>
+
+        <article class="product-card">
+          <img
+            class="product-img"
+            src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=900&q=80&auto=format&fit=crop"
+            alt="Cinnamon rolls with cream cheese glaze, tight spiral, pulling apart in ribbons"
+            loading="lazy"
+          />
+          <div class="product-overlay" aria-hidden="true"></div>
+          <div class="product-info">
+            <h3 class="product-name">Cinnamon Knot</h3>
+            <p class="product-desc">Ceylon cinnamon · Mascarpone glaze</p>
+            <span class="product-cta">
+              From $6
+              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:11px">
+                <path d="M1 7h12M8 2l5 5-5 5"/>
+              </svg>
+            </span>
+          </div>
+          <p class="product-tag" aria-hidden="true">Cinnamon Knot</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section id="craft" aria-labelledby="craft-title">
+    <div style="max-width:1400px;margin:0 auto;padding:clamp(5rem,10vw,10rem) clamp(1.5rem,5vw,4rem) 3rem">
+      <p class="section-label" aria-hidden="true">The Process</p>
+      <h2 class="reveal-wrap" id="craft-title" style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:400;line-height:1.1;max-width:600px;margin-bottom:0">
+        <span class="reveal-inner">Three days. Every<br><em style="font-style:italic;color:var(--gold)">single bun.</em></span>
+      </h2>
+    </div>
+
+    <div class="craft-row">
+      <div class="craft-img-side">
+        <img
+          class="craft-img"
+          src="https://images.unsplash.com/photo-1464207687429-7505649dae38?w=1200&q=80&auto=format&fit=crop"
+          alt="Baker's hands shaping dough on a floured wooden work surface at dawn"
+          loading="lazy"
+        />
+      </div>
+      <div class="craft-text-side">
+        <p class="craft-number" aria-hidden="true">01</p>
+        <h3 class="craft-headline">The Milling</h3>
+        <p class="craft-body">
+          We receive whole-berry grain from two family farms in the Palouse.
+          We mill it ourselves — right here, in small batches — two hours before mixing.
+          Freshly milled flour behaves differently. It ferments better. It tastes alive.
+          You cannot bottle that from a warehouse.
+        </p>
+        <p class="craft-detail">Stone mills. No steel rollers.</p>
+      </div>
+    </div>
+
+    <div class="craft-row">
+      <div class="craft-img-side">
+        <img
+          class="craft-img"
+          src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=1200&q=80&auto=format&fit=crop"
+          alt="Artisan breads cooling on wire racks in the golden light of a small production bakery"
+          loading="lazy"
+        />
+      </div>
+      <div class="craft-text-side">
+        <p class="craft-number" aria-hidden="true">02</p>
+        <h3 class="craft-headline">The Fermentation</h3>
+        <p class="craft-body">
+          Our levain starter is seven years old. It has never been refrigerated.
+          We feed it twice daily. From it, all our leavening descends.
+          Dough goes into cold retard for at minimum 48 hours — often 72.
+          The slow cold ferment produces complex acids that store-bought yeast
+          can never replicate.
+        </p>
+        <p class="craft-detail">Wild culture. Commercial yeast never.</p>
+      </div>
+    </div>
+
+    <div class="craft-row">
+      <div class="craft-img-side">
+        <img
+          class="craft-img"
+          src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?w=1200&q=80&auto=format&fit=crop"
+          alt="Premium buns with sesame seeds resting just out of the oven on parchment paper"
+          loading="lazy"
+        />
+      </div>
+      <div class="craft-text-side">
+        <p class="craft-number" aria-hidden="true">03</p>
+        <h3 class="craft-headline">The Bake</h3>
+        <p class="craft-body">
+          Deck ovens. Live steam injection for the first twelve minutes.
+          Steam creates the thin, yielding crust that shatters on first bite and
+          gives way to a soft, open crumb. We bake on natural stone slabs
+          at 490°F. The Maillard reaction does the rest. Nothing else in
+          the kitchen smells like this.
+        </p>
+        <p class="craft-detail">490°F deck ovens. Steam injected.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ingredients -->
+  <section id="ingredients" class="dark-section" aria-labelledby="ingredients-title">
+    <div class="ingredients-inner">
+      <div class="ingredients-header">
+        <h2 class="ingredients-title" id="ingredients-title">
+          <span class="reveal-wrap"><span class="reveal-inner">Sourced with</span></span>
+          <span class="reveal-wrap"><span class="reveal-inner"><em>intention.</em></span></span>
+        </h2>
+        <p class="ingredients-intro" data-reveal>
+          Every ingredient has a provenance story. We don't
+          buy commodity product. We buy relationships — with farmers,
+          millers, and dairies who share our obsession with the original.
+        </p>
+      </div>
+
+      <div class="ingredients-grid">
+        <div class="ingredient-card">
+          <p class="ingredient-origin">Palouse, Washington</p>
+          <h3 class="ingredient-name">Red Fife Wheat</h3>
+          <p class="ingredient-desc">
+            A heritage variety nearly lost to industrial farming. Nutty, complex,
+            with a depth modern wheat has bred out. Milled same-day.
+          </p>
+          <div class="ingredient-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="ingredient-card">
+          <p class="ingredient-origin">Normandy, France</p>
+          <h3 class="ingredient-name">AOP Cultured Butter</h3>
+          <p class="ingredient-desc">
+            84% butterfat, slow-churned from cream that's been ripened with live
+            cultures. The difference in our croissant lamination is not subtle.
+          </p>
+          <div class="ingredient-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="ingredient-card">
+          <p class="ingredient-origin">Our Kitchen, Since 2017</p>
+          <h3 class="ingredient-name">Wild Levain Starter</h3>
+          <p class="ingredient-desc">
+            Seven years old. Fed daily, never frozen. A living culture that
+            imprints every bun with the particular character of this place.
+          </p>
+          <div class="ingredient-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="ingredient-card">
+          <p class="ingredient-origin">Sri Lanka · Ceylon Grade</p>
+          <h3 class="ingredient-name">True Cinnamon</h3>
+          <p class="ingredient-desc">
+            Not cassia. True Ceylon cinnamon — floral, delicate, low-coumarin.
+            We grind it fresh every morning. The aroma difference is not a
+            subtle thing.
+          </p>
+          <div class="ingredient-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="ingredient-card">
+          <p class="ingredient-origin">Maldon, Essex</p>
+          <h3 class="ingredient-name">Flake Sea Salt</h3>
+          <p class="ingredient-desc">
+            Pyramid-shaped crystals harvested from a single estuary since 1882.
+            Used as a finishing salt on every savory bun. You taste the crunch
+            before you taste the salt.
+          </p>
+          <div class="ingredient-bar" aria-hidden="true"></div>
+        </div>
+
+        <div class="ingredient-card">
+          <p class="ingredient-origin">Vermont · Small Farm</p>
+          <h3 class="ingredient-name">Free-Run Eggs</h3>
+          <p class="ingredient-desc">
+            Six eggs per kilo of brioche dough. Deep-orange yolks from hens
+            that actually move. The color and richness they contribute is
+            visible before the first bite.
+          </p>
+          <div class="ingredient-bar" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-bleed CTA -->
+  <section id="experience" aria-labelledby="exp-title">
+    <img
+      class="bg-img"
+      src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=1920&q=80&auto=format&fit=crop"
+      alt="Warm morning light falling across fresh-baked bread on a wooden counter"
+      loading="lazy"
+    />
+    <div class="exp-overlay" aria-hidden="true"></div>
+    <div class="exp-content">
+      <h2 class="exp-headline" id="exp-title">
+        We bake at <em>dawn.</em><br>We sell out by noon.
+      </h2>
+      <p class="exp-sub">
+        Pre-orders open Thursday evening. Pickup Friday through Sunday.
+        No exceptions. We made peace with scarcity a long time ago.
+      </p>
+      <a href="#" class="btn-primary" style="margin:0 auto;display:inline-flex">
+        Reserve Your Order
+        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="width:14px">
+          <path d="M1 7h12M8 2l5 5-5 5"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" aria-labelledby="visit-title">
+    <div>
+      <p class="visit-group-label" aria-hidden="true">Find Us</p>
+      <h3 class="visit-heading" id="visit-title">Location</h3>
+      <p class="visit-body">
+        <strong>Premium Buns</strong><br>
+        2840 N. Milwaukee Ave<br>
+        Chicago, IL 60618<br><br>
+        <a href="https://maps.google.com" style="color:var(--gold);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.5rem">
+          Get directions →
+        </a>
+      </p>
+    </div>
+    <div>
+      <p class="visit-group-label" aria-hidden="true">Hours</p>
+      <h3 class="visit-heading">Bakery Hours</h3>
+      <p class="visit-body">
+        <strong>Friday</strong> — 7 AM until sold out<br>
+        <strong>Saturday</strong> — 7 AM until sold out<br>
+        <strong>Sunday</strong> — 8 AM until sold out<br><br>
+        Pre-order required for guaranteed product.
+        Walk-ins welcome while quantities last.
+      </p>
+    </div>
+    <div>
+      <p class="visit-group-label" aria-hidden="true">Wholesale & Events</p>
+      <h3 class="visit-heading">Work With Us</h3>
+      <p class="visit-body">
+        Restaurant accounts, wedding packages, corporate catering, and
+        private tastings available by arrangement. Minimum order applies.<br><br>
+        <a href="mailto:hello@premiumbuns.com" style="color:var(--gold);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;display:inline-flex;align-items:center;gap:0.4rem;margin-top:0.5rem">
+          hello@premiumbuns.com
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <div id="newsletter">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-headline">Thursday drop alerts.</h2>
+        <p class="newsletter-sub">Pre-orders open Thursday 7 PM. Be first.</p>
+      </div>
+      <form class="newsletter-form" action="#" aria-label="Email newsletter signup">
+        <label for="nl-email" class="visually-hidden">Email address</label>
+        <input
+          id="nl-email"
+          class="newsletter-input"
+          type="email"
+          name="email"
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        />
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p class="footer-logo">Premium <span>Buns</span></p>
+    <p class="footer-copy">© 2024 Premium Buns. All rights reserved.</p>
+    <nav class="footer-socials" aria-label="Social media links">
+      <!-- Instagram -->
+      <a href="#" aria-label="Premium Buns on Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+        </svg>
+      </a>
+      <!-- TikTok -->
+      <a href="#" aria-label="Premium Buns on TikTok">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.74a4.85 4.85 0 0 1-1.01-.05z"/>
+        </svg>
+      </a>
+      <!-- X / Twitter -->
+      <a href="#" aria-label="Premium Buns on X">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+    </nav>
+  </footer>
+
+  <!-- GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <script>
+    // ─── Cursor ───────────────────────────────────────────────────────────────
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+    });
+
+    // Lazy ring follow
+    (function loop() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(loop);
+    })();
+
+    // Hide cursor on touch
+    document.addEventListener('touchstart', () => {
+      dot.style.display = 'none';
+      ring.style.display = 'none';
+    }, { once: true });
+
+    // ─── Preloader ────────────────────────────────────────────────────────────
+    const preloader = document.getElementById('preloader');
+    const letters   = preloader.querySelectorAll('.pre-logo span');
+    const line      = preloader.querySelector('.pre-line');
+
+    // Stagger letters in
+    gsap.to(letters, {
+      y: 0, opacity: 1,
+      duration: 0.05,
+      stagger: 0.06,
+      ease: 'power3.out',
+      onStart: () => setTimeout(() => preloader.classList.add('animate'), 100),
+      onComplete: () => {
+        setTimeout(() => {
+          preloader.classList.add('done');
+          document.body.style.overflow = '';
+          startMainAnimations();
+        }, 700);
+      }
+    });
+
+    document.body.style.overflow = 'hidden';
+
+    // ─── Lenis Smooth Scroll ─────────────────────────────────────────────────
+    let lenis;
+    function initLenis() {
+      lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 1, smoothTouch: false });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(time => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // ─── Nav scroll state ─────────────────────────────────────────────────────
+    function initNav() {
+      const nav = document.getElementById('nav');
+      ScrollTrigger.create({
+        trigger: '#hero',
+        start: 'bottom 80%',
+        onEnter: () => nav.classList.add('scrolled'),
+        onLeaveBack: () => nav.classList.remove('scrolled'),
+      });
+    }
+
+    // ─── Hero Animations ─────────────────────────────────────────────────────
+    function initHero() {
+      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      const lineInners = document.querySelectorAll('.hero-headline .line-inner');
+
+      tl.to(lineInners, { y: '0%', duration: 1.1, stagger: 0.15 })
+        .to('.hero-eyebrow', { opacity: 1, y: 0, duration: 0.8 }, '-=0.6')
+        .to('.hero-sub',     { opacity: 1, y: 0, duration: 0.8 }, '-=0.55')
+        .to('.hero-actions', { opacity: 1, y: 0, duration: 0.7 }, '-=0.55')
+        .to('.hero-scroll-hint', { opacity: 1, duration: 0.6 }, '-=0.3');
+
+      // Hero parallax
+      gsap.to('.hero-img', {
+        y: '-12%',
+        ease: 'none',
+        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 }
+      });
+    }
+
+    // ─── Reveal elements ─────────────────────────────────────────────────────
+    function initReveals() {
+      // Clip-path headline reveals
+      document.querySelectorAll('.reveal-wrap .reveal-inner').forEach(el => {
+        gsap.from(el, {
+          y: '105%',
+          duration: 1,
+          ease: 'power4.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        });
+      });
+
+      // data-reveal elements
+      document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+        gsap.from(el, {
+          opacity: 0, y: 36,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
+          delay: (el.dataset.revealDelay || 0) * 0.1
+        });
+      });
+    }
+
+    // ─── Counter Animations ───────────────────────────────────────────────────
+    function initCounters() {
+      document.querySelectorAll('[data-counter]').forEach(el => {
+        const target = parseInt(el.dataset.counter);
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 85%',
+          onEnter: () => {
+            gsap.to({ val: 0 }, {
+              val: target,
+              duration: 1.8,
+              ease: 'power2.out',
+              onUpdate() { el.textContent = Math.round(this.targets()[0].val); },
+              onComplete() { el.textContent = target; }
+            });
+          },
+          once: true
+        });
+      });
+    }
+
+    // ─── Craft Image Parallax ────────────────────────────────────────────────
+    function initCraftParallax() {
+      document.querySelectorAll('.craft-img').forEach(img => {
+        gsap.from(img, {
+          scale: 1.08,
+          ease: 'none',
+          scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: 1 }
+        });
+      });
+    }
+
+    // ─── Experience parallax ─────────────────────────────────────────────────
+    function initExperienceParallax() {
+      gsap.to('#experience .bg-img', {
+        y: '-10%',
+        ease: 'none',
+        scrollTrigger: { trigger: '#experience', start: 'top bottom', end: 'bottom top', scrub: 1.5 }
+      });
+    }
+
+    // ─── Staggered section fades ──────────────────────────────────────────────
+    function initSectionFades() {
+      document.querySelectorAll('.ingredient-card').forEach((card, i) => {
+        gsap.from(card, {
+          opacity: 0, y: 30,
+          duration: 0.7,
+          ease: 'power3.out',
+          delay: (i % 3) * 0.1,
+          scrollTrigger: { trigger: card, start: 'top 88%', toggleActions: 'play none none none' }
+        });
+      });
+
+      document.querySelectorAll('.product-card').forEach((card, i) => {
+        gsap.from(card, {
+          opacity: 0, y: 40,
+          duration: 0.7,
+          ease: 'power3.out',
+          delay: i * 0.08,
+          scrollTrigger: { trigger: '#collection', start: 'top 85%', toggleActions: 'play none none none' }
+        });
+      });
+    }
+
+    // ─── Boot ─────────────────────────────────────────────────────────────────
+    function startMainAnimations() {
+      gsap.registerPlugin(ScrollTrigger);
+      initLenis();
+      initNav();
+      initHero();
+      initReveals();
+      initCounters();
+      initCraftParallax();
+      initExperienceParallax();
+      initSectionFades();
+    }
+
+    // ─── Newsletter submit ────────────────────────────────────────────────────
+    document.querySelector('.newsletter-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'You\'re in.';
+      btn.disabled = true;
+      btn.style.background = 'oklch(40% 0.06 150)';
+      btn.style.color = 'oklch(95% 0.04 150)';
+    });
+
+    // ─── Keyboard nav (skip cursor on keyboard) ────────────────────────────────
+    document.addEventListener('keydown', () => {
+      dot.style.display = 'none';
+      ring.style.display = 'none';
+    });
+    document.addEventListener('mousemove', () => {
+      dot.style.display = '';
+      ring.style.display = '';
+    }, { once: true });
+  </script>
+</body>
+</html>
